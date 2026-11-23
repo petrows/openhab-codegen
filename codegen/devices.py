@@ -783,7 +783,33 @@ class DEVICES:
         ],
         'device_name': 'PWS room v3 (CO2)',
         'device_url': 'https://petro.ws/',
-        'tasmota_channels': [],
+        'tasmota_channels': [
+            # Backlight
+            {
+                'type': 'switch',
+                'id': 'POWER',
+            },
+            {
+                'type': 'dimmer',
+                'id': 'Dimmer',
+                'mode': 'dimmer',
+            },
+            {
+                'type': 'dimmer',
+                'id': 'White',
+                'mode': 'dimmer',
+            },
+            {
+                'type': 'dimmer',
+                'id': 'CT',
+                'mode': 'ct',
+            },
+            {
+                'type': 'color',
+                'id': 'HSBColor',
+                'mode': 'color',
+            },
+        ],
         'tasmota_sensors': [
             {
                 'id': 'chip_temperature',
@@ -828,7 +854,33 @@ class DEVICES:
         ],
         'device_name': 'PWS room v3 (Climate)',
         'device_url': 'https://petro.ws/',
-        'tasmota_channels': [],
+        'tasmota_channels': [
+            # Backlight
+            {
+                'type': 'switch',
+                'id': 'POWER',
+            },
+            {
+                'type': 'dimmer',
+                'id': 'Dimmer',
+                'mode': 'dimmer',
+            },
+            {
+                'type': 'dimmer',
+                'id': 'White',
+                'mode': 'dimmer',
+            },
+            {
+                'type': 'dimmer',
+                'id': 'CT',
+                'mode': 'ct',
+            },
+            {
+                'type': 'color',
+                'id': 'HSBColor',
+                'mode': 'color',
+            },
+        ],
         'tasmota_sensors': [
             {
                 'id': 'chip_temperature',
