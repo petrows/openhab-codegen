@@ -1059,3 +1059,60 @@ class DEVICES:
             },
         ],
     }
+
+    # Model: AI Usage (Progress + Progress)
+    GALOPED_AI = {
+        'types': [
+            'tasmota',
+            'galoped',
+            'activity',
+            'rssi',
+            'bssid',
+            'la',
+        ],
+        'device_name': 'Petro.ws Galoped analog display (AI)',
+        'device_url': 'https://github.com/petrows/smarthome-galoped-dekad/',
+        'tasmota_channels': [
+            # Backlight
+            {
+                'type': 'switch',
+                'id': 'POWER',
+            },
+            {
+                'type': 'dimmer',
+                'id': 'Dimmer',
+                'mode': 'dimmer',
+            },
+            {
+                'type': 'dimmer',
+                'id': 'White',
+                'mode': 'dimmer',
+            },
+            {
+                'type': 'dimmer',
+                'id': 'CT',
+                'mode': 'ct',
+            },
+            {
+                'type': 'color',
+                'id': 'HSBColor',
+                'mode': 'color',
+            },
+            # AI Week
+            {
+                'type': 'number',
+                'mode': 'progress',
+                'icon': 'pressure',
+                'id': 'GalopedSet1',
+                'unit': '%',
+            },
+            # AI Session
+            {
+                'type': 'number',
+                'mode': 'progress',
+                'icon': 'pressure',
+                'id': 'GalopedSet2',
+                'unit': '%',
+            },
+        ],
+    }
