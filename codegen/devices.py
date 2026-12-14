@@ -420,6 +420,8 @@ class DEVICES:
             'lamp',
         ],
         'dim_min': 30,
+        # Device reports full brightness as 255 (not 254, as Zigbee lamps do)
+        'dim_max': 255,
         'transition_sw': 0,
         'transition_brightness': 0,
         # 'proxy_state': True,  # Filter repeating state commands
