@@ -7,6 +7,13 @@ Uses multiply configs.
 
 ## Device options
 
+### MQTT broker (Tasmota)
+
+`mqtt_broker_id` - MQTT broker Thing (`mqtt:broker:<id>`) of the device, if it
+is connected to another broker than the one of the config file
+(`config.mqtt_broker_id`). Tasmota devices only. The broker Thing itself is
+not generated.
+
 ### Thermostats
 
 `thermostat_control_mode` - How to control thermostat ON/OFF options.

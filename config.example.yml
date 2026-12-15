@@ -14,6 +14,8 @@ devices:
 
   - type: TASMOTA_PWS_ROOM_SENSOR_V2
     id: room_sensor_v2
+    # Device on another MQTT broker (Tasmota only)
+    mqtt_broker_id: mqtt_ext
     name: 'Tasmota PWS room sensor v2 example'
     channels:
       POWER1:

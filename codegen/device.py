@@ -129,6 +129,18 @@ class Device:
         self.config = config_global
         self.mqtt_topic = self.config.get('mqtt_topic', 'zigbee2mqtt')
 
+    def get_mqtt_broker_id(self) -> str:
+        """
+            MQTT broker (Thing mqtt:broker:<id>) of the device:
+            * Tasmota: device option 'mqtt_broker_id' (device on another broker)
+            * else: global config
+        """
+        if 'mqtt_broker_id' in self.config_device:
+            if not self.is_tasmota():
+                raise ValueError(f"Device {self.id}: 'mqtt_broker_id' is supported for Tasmota devices only")
+            return self.config_device['mqtt_broker_id']
+        return self.config['mqtt_broker_id']
+
     def get_device_config_option(self, option, default):
         """
             Get config option, return first found:
@@ -430,7 +442,7 @@ class Device:
         thing = MQTT_Thing(
             id=self.get_device_address(),
             name=self.name,
-            broker=self.config['mqtt_broker_id'],
+            broker=self.get_mqtt_broker_id(),
             channels=channels,
         )
 
@@ -812,7 +824,7 @@ class Device:
         thing = MQTT_Thing(
             id=self.id,
             name=self.name,
-            broker=self.config['mqtt_broker_id'],
+            broker=self.get_mqtt_broker_id(),
             channels=channels,
         )
 
@@ -904,7 +916,7 @@ class Device:
         thing = MQTT_Thing(
             id=self.id,
             name=self.name,
-            broker=self.config['mqtt_broker_id'],
+            broker=self.get_mqtt_broker_id(),
             channels=channels,
         )
 
@@ -936,7 +948,7 @@ class Device:
                     type='Number:Dimensionless',
                     icon='network',
                     groups=self.get_groups(type='rssi'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:rssi',
                     sitemap_type='Text',
                 )
@@ -949,7 +961,7 @@ class Device:
                     type='String',
                     icon='network',
                     groups=self.get_groups(type='bssid'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:bssid',
                     sitemap_type='Text',
                 )
@@ -964,7 +976,7 @@ class Device:
                     type='DateTime',
                     icon='time',
                     groups=self.get_groups(type='activity'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:activity',
                     sitemap_type='Text',
                 )
@@ -1005,7 +1017,7 @@ class Device:
                     groups=item_groups,
                     meta=item_meta,
                     expire=self.get_expire(),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:state',
                     sitemap_type='Switch',
                 )
@@ -1022,7 +1034,7 @@ class Device:
                         groups=self.get_channel_groups(
                             channel=channel_id, type='sw'),
                         expire=self.get_channel_expire(channel=channel_id),
-                        broker=self.config['mqtt_broker_id'],
+                        broker=self.get_mqtt_broker_id(),
                         channel_id=f'{self.id}:state_{channel_id}',
                         sitemap_type='Switch',
                     )
@@ -1036,7 +1048,7 @@ class Device:
                     type='String',
                     icon=self.get_icon(default='blinds'),
                     groups=self.get_groups(type='cmd'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:state',
                     sitemap_type='Switch',
                 )
@@ -1047,7 +1059,7 @@ class Device:
                     name=f'{self.name} movement',
                     type='String',
                     icon=self.get_icon(default='blinds'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:moving',
                     sitemap_type='Text',
                 )
@@ -1059,7 +1071,7 @@ class Device:
                     type='Dimmer',
                     icon=self.get_icon(default='blinds'),
                     groups=self.get_groups(type='pos'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:position',
                     sitemap_type='Slider',
                 )
@@ -1071,7 +1083,7 @@ class Device:
                     type='Switch',
                     icon=self.get_icon(default='light'),
                     groups=self.get_groups(type='cal'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:calibration',
                     sitemap_type='Switch',
                 )
@@ -1087,7 +1099,7 @@ class Device:
                         icon=self.get_icon(default='blinds'),
                         groups=self.get_channel_groups(
                             channel=channel_id, type='cmd'),
-                        broker=self.config['mqtt_broker_id'],
+                        broker=self.get_mqtt_broker_id(),
                         channel_id=f'{self.id}:state_{channel_id}',
                         sitemap_type='Switch',
                     )
@@ -1098,7 +1110,7 @@ class Device:
                         name=f'{channel["name"]} movement',
                         type='String',
                         icon=self.get_icon(default='blinds'),
-                        broker=self.config['mqtt_broker_id'],
+                        broker=self.get_mqtt_broker_id(),
                         channel_id=f'{self.id}:moving_{channel_id}',
                         sitemap_type='Text',
                     )
@@ -1111,7 +1123,7 @@ class Device:
                         icon=self.get_icon(default='blinds'),
                         groups=self.get_channel_groups(
                             channel=channel_id, type='pos'),
-                        broker=self.config['mqtt_broker_id'],
+                        broker=self.get_mqtt_broker_id(),
                         channel_id=f'{self.id}:position_{channel_id}',
                         sitemap_type='Slider',
                     )
@@ -1124,7 +1136,7 @@ class Device:
                         icon=self.get_icon(default='light'),
                         groups=self.get_channel_groups(
                             channel=channel_id, type='cal'),
-                        broker=self.config['mqtt_broker_id'],
+                        broker=self.get_mqtt_broker_id(),
                         channel_id=f'{self.id}:calibration_{channel_id}',
                         sitemap_type='Switch',
                     )
@@ -1142,7 +1154,7 @@ class Device:
                         type=metric["type"],
                         icon=self.get_icon(default=metric["icon"]),
                         groups=self.get_groups(type=metric["id"]),
-                        broker=self.config['mqtt_broker_id'],
+                        broker=self.get_mqtt_broker_id(),
                         channel_id=f'{self.id}:{metric["id"]}',
                         sitemap_type='Text',
                     )
@@ -1202,7 +1214,7 @@ class Device:
                         icon=self.get_icon(default=channel_icon),
                         groups=self.get_channel_groups(channel=channel['id'], type=channel_group_type),
                         expire=self.get_channel_expire(channel=channel['id']),
-                        broker=self.config['mqtt_broker_id'],
+                        broker=self.get_mqtt_broker_id(),
                         channel_id=f'{self.id}:{channel_id}',
                         sitemap_type=channel_sitemap_type,
                     )
@@ -1228,7 +1240,7 @@ class Device:
                         type=channel_simple['type'],
                         icon=self.get_icon(default=channel_icon),
                         groups=self.get_channel_groups(channel=channel_id, type=channel_group_type),
-                        broker=self.config['mqtt_broker_id'],
+                        broker=self.get_mqtt_broker_id(),
                         channel_id=f'{self.id}:{channel_id}',
                         sitemap_type='Text',
                     )
@@ -1255,7 +1267,7 @@ class Device:
                     icon=self.get_icon(default='light'),
                     groups=self.get_groups(type='dim'),
                     meta=self.get_meta(type='dim'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:dim',
                     sitemap_type='Slider',
                 )
@@ -1267,7 +1279,7 @@ class Device:
                     name=f'{self.name} DIM-F [%d %%]',
                     type='Dimmer',
                     groups=self.get_groups(type='dim_fast'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:dim_fast',
                 )
             )
@@ -1282,7 +1294,7 @@ class Device:
                     icon=self.get_icon(default='light'),
                     groups=self.get_groups(type='ct'),
                     meta=self.get_meta(type='ct'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:ct',
                     sitemap_type='Slider',
                 )
@@ -1304,7 +1316,7 @@ class Device:
                     icon='colorwheel',
                     groups=self.get_groups(type='color'),
                     meta=self.get_meta(type='color'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:color',
                     sitemap_type='Colorpicker',
                 )
@@ -1317,7 +1329,7 @@ class Device:
                     icon='colorwheel',
                     groups=self.get_groups(type='color_mode'),
                     meta=self.get_meta(type='color_mode'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:color_mode',
                     sitemap_type='Text',
                 )
@@ -1334,7 +1346,7 @@ class Device:
                         icon=self.get_icon(default='light'),
                         groups=self.get_groups(type='dim'),
                         meta=self.get_meta(type='dim'),
-                        broker=self.config['mqtt_broker_id'],
+                        broker=self.get_mqtt_broker_id(),
                         channel_id=f'{self.id}:dim',
                         sitemap_type='Text',
                     )
@@ -1348,7 +1360,7 @@ class Device:
                     type='Number:Temperature',
                     icon='heatingt',
                     groups=self.get_groups(type='thermostat'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:thermostat',
                     sitemap_type='Setpoint',
                 )
@@ -1360,7 +1372,7 @@ class Device:
                     type='String',
                     icon='heatingt',
                     groups=self.get_groups(type='thermostat_mode'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:thermostat_mode',
                     sitemap_type='Text',
                 )
@@ -1372,7 +1384,7 @@ class Device:
                     type='String',
                     icon='heatingt',
                     groups=self.get_groups(type='thermostat_preset'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:thermostat_preset',
                     sitemap_type='Text',
                 )
@@ -1384,7 +1396,7 @@ class Device:
                     type='Switch',
                     icon='heatingt',
                     groups=self.get_groups(type='thermostat_enable'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:thermostat_enable',
                     sitemap_type='Switch',
                 )
@@ -1396,7 +1408,7 @@ class Device:
                     type='Number:Temperature',
                     icon='heatingt',
                     groups=self.get_groups(type='local_temperature_calibration'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:local_temperature_calibration',
                     sitemap_type='Setpoint',
                 )
@@ -1411,7 +1423,7 @@ class Device:
                     type='Switch',
                     icon='lowbattery',
                     groups=self.get_groups(type='lowbattery'),
-                    broker=self.config['mqtt_broker_id'],
+                    broker=self.get_mqtt_broker_id(),
                     channel_id=f'{self.id}:battery_low',
                     sitemap_type='Text',
                 )
@@ -1425,7 +1437,7 @@ class Device:
                 type='Switch',
                 icon='fire',
                 groups=self.get_groups(type='ota'),
-                broker=self.config['mqtt_broker_id'],
+                broker=self.get_mqtt_broker_id(),
                 channel_id=f'{self.id}:ota',
                 sitemap_type='Text',
             )
@@ -1437,7 +1449,7 @@ class Device:
                 type='Number:Dimensionless',
                 icon='linkz',
                 groups=self.get_groups(type='link'),
-                broker=self.config['mqtt_broker_id'],
+                broker=self.get_mqtt_broker_id(),
                 channel_id=f'{self.id}:link',
                 sitemap_type='Text',
             )
